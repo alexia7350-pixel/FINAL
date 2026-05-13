@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作業提醒小幫手 | Taskify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Phosphor Icons for UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="app-container">
+        <header class="header glass-panel">
+            <div class="logo">
+                <i class="ph ph-calendar-check"></i>
+                <h1>Taskify</h1>
+            </div>
+            <p class="subtitle">您的智能課業管理中心</p>
+        </header>
+
+        <main class="main-content">
+            <section class="add-task-section glass-panel">
+                <h2><i class="ph ph-plus"></i> 新增任務</h2>
+                <form id="add-task-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">作業名稱</label>
+                            <input type="text" id="title" required placeholder="例如：期末專題報告">
+                        </div>
+                        <div class="form-group">
+                            <label for="course">課程名稱</label>
+                            <input type="text" id="course" required placeholder="例如：網際網路程式設計">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deadline">截止時間</label>
+                            <input type="datetime-local" id="deadline" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reminder_time">提醒時間 (LINE 通知)</label>
+                            <input type="datetime-local" id="reminder_time" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="ph ph-paper-plane-tilt"></i> 建立任務
+                    </button>
+                </form>
+            </section>
+
+            <section class="tasks-section glass-panel">
+                <div class="tasks-header">
+                    <h2><i class="ph ph-list-checks"></i> 任務清單</h2>
+                    <div class="filter-tabs">
+                        <button class="tab active" data-filter="pending">待完成</button>
+                        <button class="tab" data-filter="completed">已完成</button>
+                    </div>
+                </div>
+                
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will be injected here via JS -->
+                    <div class="loading-state">載入中...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
